@@ -1,0 +1,425 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ActionBar, { type Action } from '../components/ActionBar.astro';
+import ProjectIndex from '../components/ProjectIndex.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, about, experience, research, stack, sectionNumber } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const heroActions: Action[] = [
+  { label: 'Download CV', href: site.cv, icon: 'down', download: true },
+  { label: 'Email', href: `mailto:${site.email}`, icon: 'right' },
+  { label: 'LinkedIn', href: site.linkedin, icon: 'up-right', external: true },
+];
+const contactActions: Action[] = [
+  { label: 'Download CV', href: site.cv, icon: 'down', download: true },
+  { label: 'LinkedIn', href: site.linkedin, icon: 'up-right', external: true },
+  { label: 'GitHub', href: site.github, icon: 'up-right', external: true },
+];
+const [first, ...rest] = site.name.split(' ');
+---
+
+<Base>
+  <section class="hero grid-12" aria-label="Introduction">
+    <h1 class="name">
+      <span class="line"><span data-set-line>{first}</span></span>
+      <span class="line indent"><span data-set-line>{rest.join(' ')}</span></span>
+    </h1>
+
+    <div class="field on-ultra">
+      <div>
+        <p class="role">{site.role}</p>
+        <p class="lede">{site.lede}</p>
+      </div>
+      <ActionBar actions={heroActions} />
+    </div>
+
+    <section class="work" id="projects" aria-labelledby="projects-head">
+      <h2 class="work-head" id="projects-head">
+        <span class="num" data-section-num>{sectionNumber('projects')}</span>
+        <span>Projects</span>
+      </h2>
+      <ProjectIndex projects={projects} />
+    </section>
+  </section>
+
+  <section class="block grid-12" aria-labelledby="about">
+    <SectionHead id="about" number={sectionNumber('about')} title="About" />
+    <p class="statement">{about.statement}</p>
+  </section>
+
+  <section class="block grid-12" aria-labelledby="experience">
+    <SectionHead id="experience" number={sectionNumber('experience')} title="Experience" />
+    <ol class="rows">
+      {
+        experience.map((e) => (
+          <li class="entry">
+            <span class="period num">{e.period}</span>
+            <span class="what">
+              <span class="entry-title">{e.title}</span>
+              <span class="entry-org">{e.org}</span>
+            </span>
+            {e.text && <p class="entry-text">{e.text}</p>}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="block grid-12" aria-labelledby="research">
+    <SectionHead id="research" number={sectionNumber('research')} title="Research" />
+    <ol class="rows">
+      {
+        research.map((r) => (
+          <li class="entry">
+            <span class="period">
+              <span class="block-line">{r.venue}</span>
+              <span class="block-line soft">Accepted paper, {r.publisher}</span>
+            </span>
+            <span class="what wide">
+              <span class="paper-title">{r.title}</span>
+              <span class="paper-text">
+                {r.text} <strong class="result num">{r.result}.</strong>
+              </span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="block grid-12" aria-labelledby="stack">
+    <SectionHead id="stack" number={sectionNumber('stack')} title="Stack" />
+    {
+      stack.map((g) => (
+        <div class="stack-group">
+          <h3>{g.label}</h3>
+          <ul>
+            {g.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="contact on-ultra" aria-labelledby="contact">
+    <div class="grid-12 contact-inner">
+      <SectionHead id="contact" number={sectionNumber('contact')} title="Contact" tone="ultra" />
+      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+      <ActionBar actions={contactActions} class="contact-actions" />
+      <footer class="foot">
+        <span>© 2026 {site.name}</span>
+        <a href="#main" class="top-link">Back to top <Icon name="up" size={16} /></a>
+      </footer>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero ------------------------------------------------------------ */
+  .hero {
+    row-gap: 0;
+    padding-bottom: 8px;
+  }
+  .name {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 16px;
+    /* Phones: the name is sized to fill the width; desktop uses --text-display. */
+    font-size: clamp(64px, 18vw, 176px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.86;
+  }
+  @media (min-width: 768px) {
+    .name {
+      font-size: var(--text-display);
+      padding-top: 12px;
+    }
+  }
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .line > span {
+    display: inline-block;
+  }
+  .indent {
+    padding-left: calc((100% - 3 * var(--gutter)) / 4 + var(--gutter));
+  }
+  @media (min-width: 768px) {
+    .indent {
+      padding-left: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
+    }
+  }
+
+  .field {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+    background: var(--color-ultra);
+    color: var(--color-on-ultra);
+    padding: 20px 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .field .action-bar,
+  .field :global(.action-bar) {
+    margin-inline: -20px;
+  }
+  .role {
+    margin: 0;
+    font-size: var(--text-statement);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .lede {
+    margin: 14px 0 0;
+    max-width: 42ch;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--color-on-ultra-soft);
+  }
+
+  .work {
+    grid-column: 1 / -1;
+    margin-top: 28px;
+  }
+  /* Same role as SectionHead (rule-led, heading size, blue numeral); the
+     numeral sits in the index's number column so it lines up with 01, 02. */
+  .work-head {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 12px;
+    margin: 0;
+    padding: 14px 0 10px;
+    border-top: var(--rule) solid var(--color-ink);
+    font-size: var(--text-heading);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .work-head .num {
+    color: var(--color-ultra);
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .work-head {
+      grid-template-columns: 64px minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .lede {
+      margin-top: 20px;
+    }
+    .field {
+      grid-column: 8 / -1;
+      grid-row: 2;
+      margin-top: 16px;
+      padding: 32px 40px 0;
+      align-self: stretch;
+    }
+    .field :global(.action-bar) {
+      margin-inline: -40px;
+    }
+    .work {
+      grid-column: 1 / 8;
+      grid-row: 2;
+      margin-top: 16px;
+      align-self: start;
+    }
+  }
+
+  /* Shared section rhythm ------------------------------------------ */
+  .block {
+    padding-top: var(--space-section);
+    row-gap: 32px;
+  }
+
+  .statement {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    font-size: var(--text-statement);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  @media (min-width: 768px) {
+    .statement {
+      grid-column: 1 / 11;
+    }
+  }
+
+  .rows {
+    grid-column: 1 / -1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    row-gap: 8px;
+    padding: 22px 0 26px;
+    border-bottom: 1px solid rgb(18 18 18 / 0.28);
+  }
+  .rows {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  .period {
+    grid-column: 1 / -1;
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+  .block-line {
+    display: block;
+  }
+  .soft {
+    color: var(--color-ink-soft);
+    font-weight: 500;
+  }
+  .what {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .entry-title {
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .entry-org {
+    font-size: var(--text-body);
+    color: var(--color-ink-soft);
+  }
+  .entry-text {
+    grid-column: 1 / -1;
+    margin: 0;
+    max-width: 65ch;
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+  .paper-title {
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+    max-width: 40ch;
+  }
+  .paper-text {
+    margin-top: 8px;
+    max-width: 65ch;
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+  .result {
+    color: var(--color-ultra);
+    font-weight: 700;
+  }
+  @media (min-width: 768px) {
+    .period {
+      grid-column: 1 / 4;
+    }
+    .what {
+      grid-column: 4 / 8;
+    }
+    .what.wide {
+      grid-column: 4 / 11;
+    }
+    .entry-text {
+      grid-column: 8 / -1;
+    }
+  }
+
+  .stack-group {
+    grid-column: span 2;
+  }
+  .stack-group h3 {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgb(18 18 18 / 0.28);
+    font-size: var(--text-label);
+    font-weight: 700;
+  }
+  .stack-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-lead);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
+  }
+  @media (min-width: 768px) {
+    .stack-group {
+      grid-column: span 3;
+    }
+  }
+
+  /* Contact: the ultramarine field returns full-bleed as the close. */
+  .contact {
+    margin-top: var(--space-section);
+    background: var(--color-ultra);
+    color: var(--color-on-ultra);
+    position: relative;
+  }
+  .contact-inner {
+    padding-top: 40px;
+    row-gap: 40px;
+  }
+  .email {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+    font-size: var(--text-statement);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .email:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+  .contact-inner :global(.contact-actions) {
+    grid-column: 1 / -1;
+  }
+  .foot {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0 28px;
+    border-top: 1px solid rgb(255 255 255 / 0.4);
+    font-size: var(--text-label);
+    color: var(--color-on-ultra-soft);
+  }
+  .top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-on-ultra);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .top-link:hover {
+    text-decoration: underline;
+  }
+</style>

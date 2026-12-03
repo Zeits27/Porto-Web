@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T17:55:55.556325+00:00",
+  "title": "Design System: Laurentius Nicholas",
+  "extensions": {
+    "colorMeta": {
+      "ultramarine": {
+        "role": "primary",
+        "displayName": "Ultramarine",
+        "canonical": "#1b2fd1",
+        "tonalRamp": [
+          "oklch(15% 0.104 266)",
+          "oklch(25% 0.146 266)",
+          "oklch(35% 0.188 266)",
+          "oklch(45% 0.229 266)",
+          "oklch(58% 0.217 266)",
+          "oklch(72% 0.158 266)",
+          "oklch(85% 0.104 266)",
+          "oklch(95% 0.062 266)"
+        ]
+      },
+      "ultramarine-deep": {
+        "role": "primary",
+        "displayName": "Deep Ultramarine",
+        "canonical": "#1426b0",
+        "tonalRamp": [
+          "oklch(15% 0.092 266)",
+          "oklch(25% 0.128 266)",
+          "oklch(35% 0.165 266)",
+          "oklch(45% 0.202 266)",
+          "oklch(58% 0.191 266)",
+          "oklch(72% 0.139 266)",
+          "oklch(85% 0.092 266)",
+          "oklch(95% 0.055 266)"
+        ]
+      },
+      "on-ultramarine": {
+        "role": "on-primary",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.003 106)",
+          "oklch(25% 0.003 106)",
+          "oklch(35% 0.003 106)",
+          "oklch(45% 0.003 106)",
+          "oklch(58% 0.003 106)",
+          "oklch(72% 0.003 106)",
+          "oklch(85% 0.003 106)",
+          "oklch(95% 0.003 106)"
+        ]
+      },
+      "on-ultramarine-soft": {
+        "role": "on-primary",
+        "displayName": "Pale Ultramarine",
+        "canonical": "#d6dbff",
+        "tonalRamp": [
+          "oklch(15% 0.05 272)",
+          "oklch(25% 0.07 272)",
+          "oklch(35% 0.09 272)",
+          "oklch(45% 0.11 272)",
+          "oklch(58% 0.104 272)",
+          "oklch(72% 0.076 272)",
+          "oklch(85% 0.05 272)",
+          "oklch(95% 0.03 272)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Uncoated Paper",
+        "canonical": "#f3f3f0",
+        "tonalRamp": [
+          "oklch(15% 0.003 106)",
+          "oklch(25% 0.003 106)",
+          "oklch(35% 0.003 106)",
+          "oklch(45% 0.003 106)",
+          "oklch(58% 0.003 106)",
+          "oklch(72% 0.003 106)",
+          "oklch(85% 0.003 106)",
+          "oklch(95% 0.003 106)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(58% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3d3d3b",
+        "tonalRamp": [
+          "oklch(15% 0.003 106)",
+          "oklch(25% 0.003 106)",
+          "oklch(35% 0.003 106)",
+          "oklch(45% 0.003 106)",
+          "oklch(58% 0.003 106)",
+          "oklch(72% 0.003 106)",
+          "oklch(85% 0.003 106)",
+          "oklch(95% 0.003 106)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(18 18 18 / 0.28)"
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "rgb(18 18 18 / 0.06)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "--text-display. The home-page name, case-study names and the 404 numeral. Phones only: the home-page name is clamp(64px, 18vw, 176px), the single documented exception."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "--text-statement. Hero role line, About statement, contact email, next-project title (line-height 0.95-1.08)."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "--text-heading. Rule-led section heads, case-study chapter heads, case-study type line, 404 heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "--text-title. Project index rows, experience and paper titles; two-digit project numerals at 800, tabular."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "--text-lead. Hero lede, case-study summary, 404 text; stack items at 600."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "--text-body. All running text incl. case-study prose, project card lines, entry text, org, meta values, action-cell labels (700), nav mark (800); 65ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "--text-label. Small sentence-case headings, nav links (500), dates and venues, tags, meta terms, footer, back link."
+      }
+    },
+    "shadows": [],
+    "rules": [
+      {
+        "name": "rule-structural",
+        "value": "2px solid",
+        "purpose": "Section heads, nav underline, meta tables, action-cell dividers (ink on paper, white on ultramarine)."
+      },
+      {
+        "name": "rule-hairline",
+        "value": "1px solid rgb(18 18 18 / 0.28)",
+        "purpose": "Between list rows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All CSS state transitions; GSAP uses expo.out."
+      },
+      {
+        "name": "duration-state",
+        "value": "160ms",
+        "purpose": "Background/color changes on action cells."
+      },
+      {
+        "name": "duration-nudge",
+        "value": "220-240ms",
+        "purpose": "Arrow nudges and sibling dimming in the project index."
+      },
+      {
+        "name": "grid-draw",
+        "value": "scaleY 0 to 1, 1.1s, stagger 0.04s",
+        "purpose": "Background grid lines draw once on load."
+      },
+      {
+        "name": "name-set",
+        "value": "yPercent 105 to 0, 1s, stagger 0.09s, delay 0.15s",
+        "purpose": "Display lines set in from below their clipped baseline on load."
+      },
+      {
+        "name": "numeral-wipe",
+        "value": "clip-path inset(0 100% 0 0) to none, 0.7s, at top 88%",
+        "purpose": "Section numerals wipe in once on scroll."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "All tweens and transitions skipped; content static and visible."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "4-column/16px grid below, 12-column/24px gutter/48px margin at and above."
+      }
+    ],
+    "grid": {
+      "columns": "12 (4 below 768px)",
+      "gutter": "24px (16px)",
+      "margin": "48px (16px)",
+      "overlay": "fixed 1px column borders at rgb(18 18 18 / 0.06)"
+    },
+    "focus": {
+      "onPaper": "outline: 2px solid #121212; outline-offset: 3px",
+      "onUltramarine": "outline: 2px solid #ffffff; outline-offset: 3px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Action Cell",
+      "kind": "button",
+      "refersTo": "action-primary",
+      "description": "First cell of the action bar on the ultramarine field: filled white, ultramarine text.",
+      "html": "<div class=\"ds-field-wrap\"><a class=\"ds-action-primary\" href=\"#\"><span>Download CV</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M10 3v13M4 10l6 6 6-6\"/></svg></a></div>",
+      "css": ".ds-field-wrap{background:#1b2fd1;padding:24px 0 0;} .ds-action-primary{font-family:\"Hanken Grotesk Variable\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:0 18px;font-size:17px;font-weight:700;text-decoration:none;background:#ffffff;color:#1b2fd1;border-top:2px solid #ffffff;border-radius:0;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);} .ds-action-primary svg{transition:transform 220ms cubic-bezier(0.16, 1, 0.3, 1);} .ds-action-primary:hover{background:#d6dbff;} .ds-action-primary:hover svg{transform:translate(0,2px);} .ds-action-primary:focus-visible{outline:2px solid #ffffff;outline-offset:3px;}"
+    },
+    {
+      "name": "Action Cell",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Secondary cells of the action bar: white text on ultramarine, deep ultramarine on hover.",
+      "html": "<div class=\"ds-field-wrap2\"><a class=\"ds-action\" href=\"#\"><span>Email</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M3 10h13M10 4l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-field-wrap2{background:#1b2fd1;padding-top:24px;} .ds-action{font-family:\"Hanken Grotesk Variable\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:0 18px;font-size:17px;font-weight:700;text-decoration:none;color:#ffffff;border-top:2px solid #ffffff;border-radius:0;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);} .ds-action svg{transition:transform 220ms cubic-bezier(0.16, 1, 0.3, 1);} .ds-action:hover{background:#1426b0;} .ds-action:hover svg{transform:translate(2px,0);} .ds-action:focus-visible{outline:2px solid #ffffff;outline-offset:3px;}"
+    },
+    {
+      "name": "Action Bar",
+      "kind": "custom",
+      "refersTo": "ultramarine-field",
+      "description": "Three-cell action bar flush to the bottom of the ultramarine field, cells divided by 2px white rules.",
+      "html": "<div class=\"ds-field\"><p class=\"ds-role\">Software Engineer, AI</p><ul class=\"ds-bar\"><li><a class=\"ds-cell ds-cell-p\" href=\"#\"><span>Download CV</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M10 3v13M4 10l6 6 6-6\"/></svg></a></li><li><a class=\"ds-cell\" href=\"#\"><span>Email</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M3 10h13M10 4l6 6-6 6\"/></svg></a></li><li><a class=\"ds-cell\" href=\"#\"><span>LinkedIn</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M5 15L15 5M7 5h8v8\"/></svg></a></li></ul></div>",
+      "css": ".ds-field{font-family:\"Hanken Grotesk Variable\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;background:#1b2fd1;color:#ffffff;padding:32px 0 0;} .ds-role{margin:0 40px 24px;font-size:48px;font-weight:800;letter-spacing:-0.035em;line-height:0.95;} .ds-bar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #ffffff;} .ds-bar li+li{border-left:2px solid #ffffff;} .ds-cell{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:0 18px;font-size:17px;font-weight:700;text-decoration:none;color:#ffffff;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);} @media (max-width:767px){.ds-bar{grid-template-columns:1fr;} .ds-bar li+li{border-left:0;border-top:2px solid #ffffff;} .ds-cell{min-height:52px;}} .ds-cell:hover{background:#1426b0;} .ds-cell-p{background:#ffffff;color:#1b2fd1;} .ds-cell-p:hover{background:#d6dbff;} .ds-cell:focus-visible{outline:2px solid #ffffff;outline-offset:3px;}"
+    },
+    {
+      "name": "Project Index",
+      "kind": "custom",
+      "refersTo": "project-row",
+      "description": "Signature: identical numbered rows; pointing at one dims the siblings and strikes it forward.",
+      "html": "<div class=\"ds-pi-wrap\"><h2 class=\"ds-pi-head\"><span>01</span><span>Projects</span></h2><ol class=\"ds-pi\"><li class=\"ds-pi-row\"><a class=\"ds-pi-link\" href=\"#\"><span class=\"ds-pi-n\">01</span><span><span class=\"ds-pi-title\">Hora: Group ordering app</span><span class=\"ds-pi-card\">Shared ordering for groups, tested with up to 8 simultaneous users.</span><span class=\"ds-pi-tags\"><span>Swift</span><span>SwiftUI</span></span></span><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M3 10h13M10 4l6 6-6 6\"/></svg></a></li><li class=\"ds-pi-row\"><a class=\"ds-pi-link\" href=\"#\"><span class=\"ds-pi-n\">02</span><span><span class=\"ds-pi-title\">ShakeShare: Bill splitting app</span><span class=\"ds-pi-card\">Released on TestFlight for beta testing.</span><span class=\"ds-pi-tags\"><span>Swift</span><span>SwiftUI</span></span></span><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M3 10h13M10 4l6 6-6 6\"/></svg></a></li></ol></div>",
+      "css": ".ds-pi-wrap{font-family:\"Hanken Grotesk Variable\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;color:#121212;background:#f3f3f0;} .ds-pi-head{display:flex;gap:16px;margin:0;padding-bottom:10px;border-bottom:2px solid #121212;font-size:15px;font-weight:700;} .ds-pi-head span:first-child{color:#1b2fd1;} .ds-pi{list-style:none;margin:0;padding:0;} .ds-pi-row{border-bottom:1px solid rgb(18 18 18 / 0.28);transition:opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);} .ds-pi:has(.ds-pi-link:hover) .ds-pi-row:not(:has(.ds-pi-link:hover)),.ds-pi:has(.ds-pi-link:focus-visible) .ds-pi-row:not(:has(.ds-pi-link:focus-visible)){opacity:0.32;} .ds-pi-link{display:grid;grid-template-columns:64px minmax(0,1fr) 32px;column-gap:12px;padding:16px 0 18px;color:inherit;text-decoration:none;} .ds-pi-n{font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;font-variant-numeric:tabular-nums;} .ds-pi-title{display:block;font-size:28px;font-weight:700;letter-spacing:-0.025em;line-height:1.1;} .ds-pi-card{display:block;margin-top:6px;font-size:17px;line-height:1.55;color:#3d3d3b;} .ds-pi-tags{display:flex;gap:4px 16px;margin-top:10px;font-size:15px;font-weight:600;} .ds-pi-link svg{justify-self:end;margin-top:4px;transition:transform 240ms cubic-bezier(0.16, 1, 0.3, 1);} .ds-pi-link:hover svg,.ds-pi-link:focus-visible svg{transform:translateX(4px);color:#1b2fd1;} .ds-pi-link:hover .ds-pi-title,.ds-pi-link:focus-visible .ds-pi-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.15em;} .ds-pi-link:focus-visible{outline:2px solid #121212;outline-offset:3px;}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "description": "Numbered section head hung from a 2px rule; numeral in ultramarine, title from column 4.",
+      "html": "<h2 class=\"ds-sh\"><span class=\"ds-sh-n\">02</span><span>About</span></h2>",
+      "css": ".ds-sh{font-family:\"Hanken Grotesk Variable\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;display:grid;grid-template-columns:1fr 3fr;margin:0;padding-top:14px;border-top:2px solid #121212;color:#121212;font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1;} .ds-sh-n{color:#1b2fd1;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "72px bar on a 2px ink rule: name mark left, numbered section links spread across columns 5-12.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">L. Nicholas</a><ol class=\"ds-nav-list\"><li><a href=\"#\"><span class=\"ds-nav-n\">01</span><span class=\"ds-nav-l\">Projects</span></a></li><li><a href=\"#\"><span class=\"ds-nav-n\">02</span><span class=\"ds-nav-l\">About</span></a></li><li><a href=\"#\"><span class=\"ds-nav-n\">03</span><span class=\"ds-nav-l\">Experience</span></a></li><li><a href=\"#\"><span class=\"ds-nav-n\">04</span><span class=\"ds-nav-l\">Research</span></a></li><li><a href=\"#\"><span class=\"ds-nav-n\">05</span><span class=\"ds-nav-l\">Stack</span></a></li><li><a href=\"#\"><span class=\"ds-nav-n\">06</span><span class=\"ds-nav-l\">Contact</span></a></li></ol></header>",
+      "css": ".ds-nav{font-family:\"Hanken Grotesk Variable\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;display:grid;grid-template-columns:1fr 2fr;align-items:center;height:72px;border-bottom:2px solid #121212;background:#f3f3f0;color:#121212;} .ds-nav-mark{font-weight:800;font-size:17px;letter-spacing:-0.02em;color:inherit;text-decoration:none;} .ds-nav-list{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;} .ds-nav-list a{display:inline-flex;gap:6px;padding:8px 0;font-size:15px;font-weight:500;color:inherit;text-decoration:none;} .ds-nav-n{color:#1b2fd1;font-weight:700;font-variant-numeric:tabular-nums;} .ds-nav-list a:hover .ds-nav-l{text-decoration:underline;} .ds-nav-list a:focus-visible{outline:2px solid #121212;outline-offset:3px;}"
+    },
+    {
+      "name": "Entry Row",
+      "kind": "card",
+      "description": "Experience/research row on the page subgrid: period in cols 1-3, title in 4-7, text in 8-12, hairline below.",
+      "html": "<div class=\"ds-entry\"><span class=\"ds-entry-p\">2025 - 2026</span><span class=\"ds-entry-w\"><span class=\"ds-entry-t\">Apple Developer Academy</span><span class=\"ds-entry-o\">Learner, iOS Developer</span></span><p class=\"ds-entry-x\">Shipped team apps from research to TestFlight.</p></div>",
+      "css": ".ds-entry{font-family:\"Hanken Grotesk Variable\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;display:grid;grid-template-columns:3fr 4fr 5fr;column-gap:24px;padding:22px 0 26px;border-bottom:1px solid rgb(18 18 18 / 0.28);color:#121212;} .ds-entry-p{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;} .ds-entry-w{display:flex;flex-direction:column;gap:4px;} .ds-entry-t{font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.15;} .ds-entry-o{font-size:17px;color:#3d3d3b;} .ds-entry-x{margin:0;font-size:17px;line-height:1.55;}"
+    },
+    {
+      "name": "Next-Project Band",
+      "kind": "custom",
+      "refersTo": "ultramarine-field",
+      "description": "Full-bleed ultramarine close of a case study linking to the next project.",
+      "html": "<nav class=\"ds-next\"><a class=\"ds-next-link\" href=\"#\"><span class=\"ds-next-t\">ShakeShare: Bill splitting app</span><svg width=\"32\" height=\"32\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M3 10h13M10 4l6 6-6 6\"/></svg></a></nav>",
+      "css": ".ds-next{font-family:\"Hanken Grotesk Variable\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;background:#1b2fd1;color:#ffffff;padding:40px 48px 72px;} .ds-next-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 24px;padding-top:14px;border-top:2px solid currentColor;color:inherit;text-decoration:none;} .ds-next-t{font-size:56px;font-weight:800;letter-spacing:-0.04em;line-height:1;} .ds-next-link svg{margin-bottom:0.3em;transition:transform 240ms cubic-bezier(0.16, 1, 0.3, 1);} .ds-next-link:hover .ds-next-t{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:0.12em;} .ds-next-link:hover svg{transform:translateX(6px);} .ds-next-link:focus-visible{outline:2px solid #ffffff;outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Swiss Grid Poster",
+    "overview": "The site is built like an International Typographic Style poster. A faint 12-column grid is drawn behind every page, and every element sits on it: the name at collision scale, flush left, with its second line indented exactly three columns; numbered sections hung from 2px ink rules; and a single ultramarine field that takes over whole regions of the grid rather than decorating small parts. Structure carries the identity. There are no images in the chrome, no ornament and no second typeface.\n\nDensity is poster-like. A few things are very large (the name, the role line, the contact email) and everything else is set small and precise. Hierarchy comes from scale jumps, weight (800 against 400) and position on the grid, never from color variety or depth. The page is flat paper and ink, with ultramarine as the only voice.\n\nMotion is authored once and then gets out of the way. On load the grid lines draw downward and the name sets in from below its baseline. Section numerals wipe in as they scroll into view. With reduced motion the page is static and fully visible.",
+    "keyCharacteristics": [
+      "One visible 12-column grid (4 on phones) shared by every page and every component.",
+      "One neo-grotesk family (Hanken Grotesk), flush left, set tight at display sizes.",
+      "One accent, ultramarine, used either as a full field or as a numeral color, never as a tint.",
+      "2px ink rules as the main structural device; 1px hairlines between list rows.",
+      "Hard edges everywhere: no radius, shadow, gradient or blur.",
+      "Two-digit numerals (01, 02...) index sections, projects and case-study chapters."
+    ],
+    "rules": [
+      {
+        "name": "The One Field Rule",
+        "body": "Ultramarine is applied as a solid region aligned to the grid (a column span or full bleed), or as the color of a numeral. It is never used as a tint, a gradient, a border accent on paper, or a background behind a small chip.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Ink Rule",
+        "body": "Text on ultramarine uses only white or pale ultramarine. Text on paper uses only ink, soft ink, or ultramarine for numerals and figures.",
+        "section": "colors"
+      },
+      {
+        "name": "The Seven Roles Rule",
+        "body": "Every font-size is one of the seven --text-* roles. A new element takes the role that matches its job rather than a new size. The phone hero name is the one documented exception.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Family Rule",
+        "body": "Everything is set in Hanken Grotesk. Contrast comes from size and weight (400 to 800), never from a second typeface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "Title and larger are tracked negative (-0.02em to -0.04em) with line-height between 0.85 and 1.2. Lead, Body and Label use default tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three-Column Indent Rule",
+        "body": "Second lines of the name and the bodies of section and chapter heads start at column 4. On phones that offset is one column. It is the site's signature alignment.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Poster Rule",
+        "body": "No box-shadow, no gradient, no backdrop blur, at rest or in any state.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Rule-Led Rule",
+        "body": "Every heading that opens a section hangs from a 2px rule across its full width. Rules divide content, and no content sits inside boxes.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** place every element on the 12/4-column grid and use subgrid for nested rows.",
+      "**Do** hang each section and case-study chapter from a 2px rule, with a two-digit ultramarine numeral in columns 1–3.",
+      "**Do** use ultramarine as a whole grid-aligned field or as a numeral, and keep text on it white or pale ultramarine.",
+      "**Do** keep every corner square and every surface flat.",
+      "**Do** show interaction with underlines (2–3px at display sizes), arrow nudges of 2–6px, and sibling dimming, using cubic-bezier(0.16, 1, 0.3, 1) over 160–240ms.",
+      "**Do** skip all motion under prefers-reduced-motion, leaving the content visible and static."
+    ],
+    "donts": [
+      "**Don't** round corners, add shadows, gradients or blur, or put content in cards.",
+      "**Don't** add a second typeface or a second accent hue.",
+      "**Don't** tint ultramarine into washes or use it as a thin border or chip background on paper.",
+      "**Don't** add uppercase letter-spaced labels or kickers above headings. The numeral is the only lead-in.",
+      "**Don't** use icon glyphs other than the square-cap 2px arrow set."
+    ]
+  }
+}

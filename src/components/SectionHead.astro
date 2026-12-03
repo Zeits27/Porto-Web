@@ -1,0 +1,50 @@
+---
+// Number and heading sit on one ink rule. The number is the section's place
+// in the nav sequence, so it carries real information.
+interface Props {
+  number: string;
+  title: string;
+  id?: string;
+  tone?: 'paper' | 'ultra';
+}
+const { number, title, id, tone = 'paper' } = Astro.props;
+---
+
+<h2 class:list={['section-head', tone]} id={id}>
+  <span class="num" data-section-num>{number}</span>
+  <span>{title}</span>
+</h2>
+
+<style>
+  .section-head {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    margin: 0;
+    padding-top: 14px;
+    border-top: var(--rule) solid currentColor;
+    font-size: var(--text-heading);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .section-head > :first-child {
+    grid-column: 1 / 2;
+    color: var(--color-ultra);
+    overflow: hidden;
+  }
+  .section-head.ultra > :first-child {
+    color: var(--color-on-ultra-soft);
+  }
+  .section-head > :last-child {
+    grid-column: 2 / -1;
+  }
+  @media (min-width: 768px) {
+    .section-head > :last-child {
+      grid-column: 4 / -1;
+    }
+    .section-head > :first-child {
+      grid-column: 1 / 4;
+    }
+  }
+</style>

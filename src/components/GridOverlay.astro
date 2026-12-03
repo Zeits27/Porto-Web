@@ -1,0 +1,26 @@
+---
+// The visible column grid behind every page. Decorative, so hidden from AT.
+---
+
+<div class="grid-overlay grid-12" aria-hidden="true">
+  {Array.from({ length: 12 }, () => <i data-grid-line />)}
+</div>
+
+<style>
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  i {
+    display: block;
+    border-inline: 1px solid rgb(18 18 18 / 0.06);
+    transform-origin: top;
+  }
+  @media (max-width: 767px) {
+    i:nth-child(n + 5) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+const { projects } = Astro.props;
+---
+
+<ol class="project-index" data-index>
+  {
+    projects.map((p, i) => (
+      <li class="row">
+        <a href={`/projects/${p.id}/`} class="row-link">
+          <span class="n num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="body">
+            <span class="title">
+              {p.data.name}: {p.data.type}
+            </span>
+            <span class="card">{p.data.card}</span>
+            <span class="tags">
+              {p.data.tags.map((t) => (
+                <span>{t}</span>
+              ))}
+            </span>
+          </span>
+          <Icon name="right" size={24} class="arrow" />
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .project-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .row {
+    border-bottom: 1px solid rgb(18 18 18 / 0.28);
+    transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Signature: pointing at one project strikes it forward and dims the rest. */
+  .project-index:has(.row-link:hover) .row:not(:has(.row-link:hover)),
+  .project-index:has(.row-link:focus-visible) .row:not(:has(.row-link:focus-visible)) {
+    opacity: 0.32;
+  }
+  .row-link {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 32px;
+    column-gap: 12px;
+    padding: 14px 0 16px;
+    text-decoration: none;
+  }
+  .n {
+    font-size: var(--text-title);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .title {
+    display: block;
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .card {
+    display: block;
+    margin-top: 6px;
+    max-width: 66ch;
+    font-size: var(--text-body);
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 10px;
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+  .row-link :global(.arrow) {
+    justify-self: end;
+    margin-top: 4px;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .row-link:hover :global(.arrow),
+  .row-link:focus-visible :global(.arrow) {
+    transform: translateX(4px);
+    color: var(--color-ultra);
+  }
+  .row-link:hover .title,
+  .row-link:focus-visible .title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+  @media (max-width: 767px) {
+    .row-link {
+      grid-template-columns: 44px minmax(0, 1fr) 24px;
+      padding: 14px 0 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row,
+    .row-link :global(.arrow) {
+      transition: none;
+    }
+  }
+</style>

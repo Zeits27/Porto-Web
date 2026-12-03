@@ -1,0 +1,297 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, index: i, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+  next: CollectionEntry<'projects'>;
+}
+const { project, index, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const number = String(index + 1).padStart(2, '0');
+const hasNext = next.id !== project.id;
+---
+
+<Base title={`${d.name}: ${d.type}`} description={d.card} navBase="/">
+  <article>
+    <header class="head grid-12">
+      <a class="back" href="/#projects"><Icon name="left" size={16} /> All projects</a>
+      <h1 class="title">
+        <span class="num pnum">{number}</span>
+        <span class="line"><span data-set-line>{d.name}</span></span>
+        <span class="type">{d.type}</span>
+      </h1>
+      <p class="summary">{d.summary}</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>{d.role}</dd></div>
+        <div><dt>Timeline</dt><dd class="num">{d.timeline}</dd></div>
+        <div><dt>Stack</dt><dd>{d.stack.join(' / ')}</dd></div>
+        {
+          d.links.length > 0 && (
+            <div>
+              <dt>Links</dt>
+              <dd class="links">
+                {d.links.map((l) => (
+                  <a href={l.href} target="_blank" rel="noopener">
+                    {l.label} <Icon name="up-right" size={14} />
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+    </header>
+
+    <div class="case grid-12">
+      <Content />
+    </div>
+
+    {
+      hasNext && (
+        <nav class="next grid-12 on-ultra" aria-label="Next project">
+          <a href={`/projects/${next.id}/`} class="next-link">
+            <span class="next-title">
+              {next.data.name}: {next.data.type}
+            </span>
+            <Icon name="right" size={32} class="next-arrow" />
+          </a>
+        </nav>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding-top: 28px;
+    row-gap: 32px;
+  }
+  .back {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    font-size: var(--text-label);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .back:hover {
+    text-decoration: underline;
+  }
+  .title {
+    grid-column: 1 / -1;
+    margin: 0;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+  .pnum {
+    display: none;
+    grid-column: 1 / -1;
+    font-size: var(--text-title);
+    font-weight: 800;
+    color: var(--color-ultra);
+  }
+  .line {
+    grid-column: 1 / -1;
+    display: block;
+    overflow: hidden;
+    font-size: var(--text-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+    padding-bottom: 0.05em;
+  }
+  .line > span {
+    display: inline-block;
+  }
+  .type {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    font-size: var(--text-heading);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .summary {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    max-width: 60ch;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+  .meta {
+    grid-column: 1 / -1;
+    margin: 0;
+    border-top: var(--rule) solid var(--color-ink);
+  }
+  .meta > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgb(18 18 18 / 0.28);
+  }
+  dt {
+    font-size: var(--text-label);
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.45;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+  }
+  @media (min-width: 768px) {
+    .pnum {
+      display: block;
+      grid-column: 1 / 2;
+      align-self: start;
+      padding-top: 0.6em;
+    }
+    .line,
+    .type {
+      grid-column: 2 / -1;
+    }
+    .summary {
+      grid-column: 2 / 9;
+    }
+    .meta {
+      grid-column: 9 / -1;
+      margin-top: 8px;
+      align-self: start;
+    }
+  }
+
+  /* Case study body: markdown h2s become numbered rule-led heads; text
+     keeps a 65ch measure in the middle columns. */
+  .case {
+    padding-top: var(--space-section);
+    counter-reset: case;
+  }
+  .case :global(h2) {
+    grid-column: 1 / -1;
+    counter-increment: case;
+    position: relative;
+    padding-left: calc((100% - 3 * var(--gutter)) / 4 + var(--gutter));
+    margin: 72px 0 24px;
+    padding-top: 14px;
+    border-top: var(--rule) solid var(--color-ink);
+    font-size: var(--text-heading);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .case :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .case :global(h2)::before {
+    content: counter(case, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    color: var(--color-ultra);
+    font-variant-numeric: tabular-nums;
+  }
+  .case :global(:is(p, ul, ol, figure, img)) {
+    grid-column: 1 / -1;
+    max-width: 65ch;
+    margin: 0 0 1em;
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+  .case :global(ul) {
+    list-style: square;
+    padding-left: 1.1em;
+  }
+  .case :global(ol) {
+    list-style: decimal-leading-zero;
+    padding-left: 1.6em;
+  }
+  .case :global(li) {
+    margin-bottom: 0.5em;
+  }
+  .case :global(li::marker) {
+    color: var(--color-ultra);
+  }
+  .case :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  @media (min-width: 768px) {
+    .case :global(h2) {
+      padding-left: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
+    }
+    .case :global(:is(p, ul, ol, figure)) {
+      grid-column: 4 / 11;
+    }
+    .case :global(img) {
+      grid-column: 2 / -1;
+    }
+  }
+
+  .next {
+    margin-top: var(--space-section);
+    padding-top: 40px;
+    padding-bottom: 72px;
+    background: var(--color-ultra);
+    color: var(--color-on-ultra);
+  }
+  .next-link {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px 24px;
+    padding-top: 14px;
+    border-top: var(--rule) solid currentColor;
+    text-decoration: none;
+  }
+  .next-title {
+    font-size: var(--text-statement);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .next-link :global(.next-arrow) {
+    margin-bottom: 0.3em;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .next-link:hover .next-title {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+  .next-link:hover :global(.next-arrow) {
+    transform: translateX(6px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .next-link :global(.next-arrow) {
+      transition: none;
+    }
+  }
+</style>

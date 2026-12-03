@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+
+export interface Action {
+  label: string;
+  href: string;
+  icon: 'down' | 'right' | 'up-right';
+  download?: boolean;
+  external?: boolean;
+}
+interface Props {
+  actions: Action[];
+  class?: string;
+}
+const { actions, class: className } = Astro.props;
+---
+
+<ul class:list={['action-bar', className]}>
+  {
+    actions.map((a, i) => (
+      <li>
+        <a
+          class:list={['action', { primary: i === 0 }]}
+          href={a.href}
+          download={a.download ? '' : undefined}
+          target={a.external ? '_blank' : undefined}
+          rel={a.external ? 'noopener' : undefined}
+        >
+          <span>{a.label}</span>
+          <Icon name={a.icon} />
+          {a.external && <span class="sr-only"> (opens in a new tab)</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* Lives on the ultramarine field: white rules, the first cell filled white. */
+  .action-bar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: var(--rule) solid var(--color-on-ultra);
+  }
+  .action-bar li + li {
+    border-left: var(--rule) solid var(--color-on-ultra);
+  }
+  .action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 0 18px;
+    font-size: var(--text-body);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-on-ultra);
+    transition:
+      background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .action :global(svg) {
+    flex: none;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .action:hover {
+    background: var(--color-ultra-deep);
+  }
+  .action:hover :global(svg) {
+    transform: translate(2px, 0);
+  }
+  .action.primary {
+    background: var(--color-on-ultra);
+    color: var(--color-ultra);
+  }
+  .action.primary:hover {
+    background: var(--color-on-ultra-soft);
+  }
+  .action.primary:hover :global(svg) {
+    transform: translate(0, 2px);
+  }
+  @media (max-width: 767px) {
+    .action-bar {
+      grid-template-columns: 1fr;
+    }
+    .action-bar li + li {
+      border-left: 0;
+      border-top: var(--rule) solid var(--color-on-ultra);
+    }
+    .action {
+      min-height: 52px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .action,
+    .action :global(svg) {
+      transition: none;
+    }
+  }
+</style>

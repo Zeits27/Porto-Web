@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# OS / editor / secrets
+.DS_Store
+.env*
+
+# Private raw material (CV copy with phone number, notes). Never publish.
+_inbox/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Impeccable: keep config.json, design.json and surfaces/; ignore local and runtime files
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/

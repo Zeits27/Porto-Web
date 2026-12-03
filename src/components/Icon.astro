@@ -1,0 +1,28 @@
+---
+// Square-cap arrows drawn on a 20px box, 2px stroke, to match the 2px rules.
+interface Props {
+  name: 'down' | 'right' | 'up-right' | 'left' | 'up';
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  down: 'M10 3v13M4 10l6 6 6-6',
+  right: 'M3 10h13M10 4l6 6-6 6',
+  left: 'M17 10H4M10 4l-6 6 6 6',
+  up: 'M10 17V4M4 10l6-6 6 6',
+  'up-right': 'M5 15L15 5M7 5h8v8',
+};
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="square"
+  aria-hidden="true"
+  focusable="false"><path d={paths[name]}></path></svg>

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+  --color-paper: #f3f3f0;
+  --color-ink: #121212;
+  --color-ink-soft: #3d3d3b;
+  --color-ultra: #1b2fd1;
+  --color-ultra-deep: #1426b0;
+  --color-on-ultra: #ffffff;
+  --color-on-ultra-soft: #d6dbff;
+  --font-sans: "Hanken Grotesk Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* One grid for the whole site: 12 columns on desktop, 4 on phones. */
+:root {
+  --margin: 48px;
+  --gutter: 24px;
+  --cols: 12;
+  --rule: 2px;
+  --space-section: clamp(96px, 12vw, 176px);
+
+  /* Type roles. Every font-size on the site is one of these. */
+  --text-display: clamp(64px, 12vw, 176px);
+  --text-statement: clamp(28px, 3.9vw, 56px);
+  --text-heading: clamp(26px, 2.8vw, 40px);
+  --text-title: clamp(21px, 1.9vw, 28px);
+  --text-lead: clamp(17px, 1.4vw, 21px);
+  --text-body: 17px;
+  --text-label: 15px;
+  color-scheme: light;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --margin: 16px;
+    --gutter: 16px;
+    --cols: 4;
+  }
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 0;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--color-ink) var(--color-paper);
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+::selection {
+  background: var(--color-ultra);
+  color: var(--color-on-ultra);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.on-ultra :focus-visible {
+  outline-color: var(--color-on-ultra);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--margin);
+  top: -100px;
+  z-index: 50;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 10px 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
